@@ -5,7 +5,7 @@ import sys, base64, pathlib, asyncio
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).parent
-LOGO = pathlib.Path("/mnt/user-data/uploads/Desktop/linkedin-content/public/brand/blatech-logo.png")
+LOGO = ROOT.parent.parent / "assets" / "blatech-logo.png"
 logo_b64 = base64.b64encode(LOGO.read_bytes()).decode()
 
 SERIES = "Careers in the AI era"
