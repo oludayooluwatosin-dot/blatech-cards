@@ -141,9 +141,9 @@ def what_senior_means(mark):
     trs = "".join(f'''<tr style="border-top:1px solid {p['line']}">
         <td style="width:170px"><div style="font-size:28px;font-weight:700;letter-spacing:-0.02em;color:{p['ac'] if i==3 else p['tx']}">{a}</div><div style="font-size:19px;font-weight:600;color:{p['mu']};margin-top:4px;letter-spacing:.04em">{l}</div></td>
         <td>{s}</td><td>{x}</td><td style="font-weight:600">{y}</td></tr>''' for i,(a,l,s,x,y) in enumerate(rows))
-    inner = f'''{kick(p, SERIES, "Compare")}
+    inner = f'''{kick(p, SERIES, "Framework &middot; my reading")}
       <div class="pad" style="top:160px">
-        <h2 style="font-size:60px">What &ldquo;senior&rdquo; really means.<br>{hl(p, "It isn't years in post.")}</h2>
+        <h2 style="font-size:60px">What &ldquo;senior&rdquo; really means.<br>{hl(p, "Scope, ambiguity, influence.")}</h2>
         <div style="margin-top:30px;background:{p['card']};border-radius:28px;padding:6px 20px">
           <table class="tbl">
             <tr><th style="color:{p['mu']}">Level</th><th style="color:{p['mu']}">Scope</th><th style="color:{p['mu']}">Ambiguity</th><th style="color:{p['ac']}">Influence</th></tr>
@@ -153,7 +153,7 @@ def what_senior_means(mark):
         <p style="font-size:29px;font-weight:600;margin-top:26px;line-height:1.3">Each step up widens what you own, the mess you can handle {hl(p, "and the decisions you shape.")}</p>
         <p style="font-size:25px;font-weight:600;margin-top:12px;line-height:1.38"><span style="color:{p['ac']}">My take:</span> <span>to get promoted, start working one row down.</span></p>
       </div>
-      {src(p, "Source: SFIA 9, levels of responsibility (levels 2&ndash;6), sfia-online.org. Matching levels to job titles and the condensed wording are my reading.", 146)}'''
+      {src(p, "Framework: my reading of SFIA 9, levels of responsibility 2&ndash;6 (sfia-online.org). Column labels, job titles and condensed wording are mine; cell phrases follow SFIA's level statements.", 146)}'''
     return [section(p, inner, mark)]
 
 # ---------------------------------------------------------------- Thu 10 Dec: AI maturity model carousel (Midnight + Paper + Blue)
@@ -162,13 +162,13 @@ def ai_maturity_model(mark):
     T = 8
     def k(p, i): return kick(p, SERIES, f"{i:02d} / {T:02d}")
     MCK = "Source: McKinsey, The state of AI in 2026 (survey of 1,719 participants in 97 countries, May&ndash;June 2026)."
-    MIT = "Source: MIT CISR Enterprise AI Maturity Model, via MIT Sloan (Feb 2025). 2022 survey of 721 companies."
+    MIT = "Source: MIT CISR Enterprise AI Maturity Model, MIT press release (19 Dec 2024). Survey of 721 companies (2022)."
     S = []
     S.append((M, f'''{k(M,1)}
       <div class="pad" style="top:260px">
         {N(M, "5 levels", 230)}
         <h1 style="font-size:86px;margin-top:50px">of AI maturity.<br>Where is your team?</h1>
-        <p style="font-size:36px;font-weight:500;margin-top:44px;line-height:1.35;color:{M['mu']}">A self-check for tech teams,<br>and the move to the next level.</p>
+        <p style="font-size:36px;font-weight:500;margin-top:44px;line-height:1.35;color:{M['mu']}">A self-check for tech teams. My model,<br>adapted from MIT CISR and Microsoft.</p>
       </div>'''))
     stats = [("9 in 10","say AI is used regularly in at least one business function"),
              ("44%","say AI is scaling across their enterprise"),
@@ -188,7 +188,8 @@ def ai_maturity_model(mark):
               ("5","Future-ready","Agents run processes. People set direction and govern.")]
     S.append((W, f'''{k(W,3)}
       <div class="pad" style="top:180px">
-        <h2 style="font-size:66px">The 5 levels,<br>{hl(W, "on one ladder.")}</h2>
+        <span class="chip" style="background:#E6EEFC;color:{W['ac']}">Framework &middot; my synthesis</span>
+        <h2 style="font-size:66px;margin-top:22px">The 5 levels,<br>{hl(W, "on one ladder.")}</h2>
         <div style="margin-top:48px;display:flex;flex-direction:column;gap:14px">
           {"".join(f'<div style="background:#fff;border-radius:24px;padding:22px 30px;display:flex;gap:28px;align-items:center;margin-left:{(int(n)-1)*0}px"><div style="font-size:56px;font-weight:700;color:{W["ac"]};width:40px;line-height:1">{n}</div><div><div style="font-size:33px;font-weight:700;letter-spacing:-0.02em">{a}</div><div style="font-size:25px;font-weight:500;color:{W["mu"]};margin-top:4px;line-height:1.3">{b}</div></div></div>' for n,a,b in levels)}
         </div>
@@ -200,21 +201,21 @@ def ai_maturity_model(mark):
         <span class="chip" style="background:{p['card']};color:{p['ac']}">{tag}</span>
         <h2 style="font-size:64px;margin-top:24px">{title}</h2>
         <div style="margin-top:44px;display:flex;align-items:center;gap:30px">{N(p, stat_n, 120)}<div style="font-size:28px;font-weight:500;line-height:1.3;color:{p['mu']}">{stat_t}</div></div>
-        <div style="margin-top:40px;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{p['mu']}">Signs you're here</div>
+        <div style="margin-top:40px;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{p['mu']}">Signs you're here (my checklist)</div>
         <div style="margin-top:12px">{"".join(f'<div style="font-size:30px;font-weight:600;line-height:1.3;padding:14px 0;border-top:1px solid {p["line"]}">{s}</div>' for s in signs)}</div>
         <div style="margin-top:24px;font-size:30px;font-weight:600;line-height:1.35"><span style="color:{p['ac']}">Next move:</span> {move}</div>
       </div>
       {src(p, source, 160)}''')
-    S.append(level_slide(M, 4, "Levels 1&ndash;2", "Most organisations<br>sit here.", "62%",
-        "of companies in MIT CISR's 2022 survey were in its first two stages, and performed below their industry average. (Derived: 28% + 34%.)",
+    S.append(level_slide(M, 4, "Levels 1&ndash;2", "In MIT's survey, most<br>companies sat here.", "62%",
+        "of companies were in MIT CISR's first two stages. Most of them performed below their industry average. (Derived: 28% + 34%.)",
         ["Everyone has a favourite tool", "Pilots with no success measure", "No one owns the data question"],
         "pick one workflow, one owner and one measure.", MIT))
     S.append(level_slide(W, 5, "Level 3", "Level 3 is where<br>the value shows.", "31%",
-        "of companies had industrialised AI, MIT CISR's stage 3. Stages 3 and 4 performed above their industry average.",
+        "were at MIT CISR's stage 3, &ldquo;Develop AI ways of working&rdquo;. The biggest financial gain came from moving from stage 2 to 3.",
         ["Written rules on when to use AI, and when not", "A person reviews every high-risk output", "Results measured against the old way"],
-        "redraw the process, not just the tool list.", MIT))
+        "redraw the process, not just the tool list.", "Sources: MIT CISR press release (19 Dec 2024; 721 companies, 2022 survey). MIT Sloan on MIT CISR's 2025 update (7 Oct 2025)."))
     S.append(level_slide(M, 6, "Levels 4&ndash;5", "Level 4 changes the work,<br>not just the tools.", "7%",
-        "of companies had reached MIT CISR's top stage, &ldquo;AI future-ready&rdquo;.",
+        "of companies had reached MIT CISR's top stage, &ldquo;Become AI future ready&rdquo;.",
         ["Process maps redrawn, not annotated", "Agents handle whole steps, within clear limits", "Roles and skills plans updated"],
         "decide where people set direction and where they step in.", MIT))
     S.append((B, f'''{k(B,7)}
@@ -232,7 +233,7 @@ def ai_maturity_model(mark):
         <div style="margin-top:64px;background:#1D1D1F;color:#F5F5F7;border-radius:28px;padding:30px 36px;font-size:30px;font-weight:600;line-height:1.4"><span style="color:#7FA8FF">Your move:</span> when my team next starts an AI pilot, I will ask which level we are aiming for, and how we will know.</div>
         <p style="font-size:30px;font-weight:500;margin-top:50px;line-height:1.4;color:{W['mu']}">Save this for your next AI kick-off.<br>Follow for more careers in the AI era.</p>
       </div>
-      {src(W, "Sources: McKinsey, The state of AI in 2026 (Aug 2026). MIT CISR Enterprise AI Maturity Model, Weill, Woerner and Sebastian (Dec 2024), via MIT Sloan (Feb 2025). Microsoft Work Trend Index 2025 (Apr 2025). Five-level model: my synthesis.", 160)}'''))
+      {src(W, "Sources: McKinsey, The state of AI in 2026 (Aug 2026). MIT CISR Enterprise AI Maturity Model, Weill, Woerner and Sebastian (Dec 2024), and 2025 update via MIT Sloan (Oct 2025). Microsoft Work Trend Index 2025 (Apr 2025). Five-level model: my synthesis.", 160)}'''))
     return [section(p, inner, mark, swipe=(i < len(S)-1)) for i,(p,inner) in enumerate(S)]
 
 # ---------------------------------------------------------------- Fri 11 Dec: myth vs evidence, AI skills (Deep Wine)
@@ -271,11 +272,11 @@ def bas_connectors(mark):
         <h2 style="font-size:66px">Why BAs are the<br>{hl(p, "connectors of the AI era.")}</h2>
         <div style="margin-top:40px;display:flex;align-items:center;gap:32px">{N(p, "~70%", 150)}
           <div style="font-size:28px;font-weight:500;line-height:1.32">of AI implementation challenges come from people and process. 20% from technology. Only 10% from algorithms.</div></div>
-        <div style="margin-top:40px;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{p['mu']}">The connector's 4 jobs</div>
+        <div style="margin-top:40px;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{p['mu']}">The connector's 4 jobs (my framework)</div>
         <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px">{grid}</div>
         <div style="margin-top:28px;font-size:28px;font-weight:600;line-height:1.36"><span style="color:{p['ac']}">My take:</span> AI projects rarely stall on the model. They stall in the gaps between teams, and that is where BAs work.</div>
       </div>
-      {src(p, "Source: BCG, AI Adoption in 2024 (Oct 2024), survey of 1,000 CxOs and senior executives in 59 countries. The 4 jobs: my framework.", 146)}'''
+      {src(p, "Source: BCG, Where's the Value in AI? (Oct 2024), survey of 1,000 CxOs and senior executives in 59 countries.", 146)}'''
     return [section(p, inner, mark)]
 
 POSTS = {
