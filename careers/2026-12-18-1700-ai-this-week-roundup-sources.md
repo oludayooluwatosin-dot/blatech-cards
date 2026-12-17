@@ -1,0 +1,16 @@
+# Sources: 2026-12-18-1700-ai-this-week-roundup
+
+AI this week, roundup (6 pages, Midnight + Paper + Ivory + Wine). Week to 17 Dec 2026. All primaries opened 17 Dec 2026.
+
+| Claim on graphic | Exact figure / wording in source | URL | Source date | Second source |
+|---|---|---|---|---|
+| GPT-6.3 Astra works on one request "for hours, sometimes for more than a day" (persistent mode) | "independently for hours, sometimes for more than a day" | https://openai.com/index/introducing-gpt-6-3-astra/ | Page undated; announced 11 Dec 2026 (OpenAI Developer Community announcement, 11 Dec 2026 20:30 UTC) | community.openai.com/t/.../1429732; Automating Government policy brief and arrow-ai digest both list 11 Dec |
+| Understands uploaded audio and video directly | processes audio and video directly as tokens, not just through transcripts | same | same | community post title: "native audio and video understanding" |
+| Paid ChatGPT plans (Plus, Pro, Business, Edu, Enterprise), Codex and API | "rolling out starting today in ChatGPT and Codex for all Plus, Pro, Business, Edu, and Enterprise users"; API as gpt-6.3-astra | same | same | |
+| 20%+ labour productivity rise in AI-exposed US industries since late 2022 vs 3% in less exposed; "likely not the only cause" | "up over 20%, versus 3%"; "although AI is likely not the only cause" | https://www.anthropic.com/research/economic-index-december-2026-report | 15 Dec 2026; data to Q2 2026 | The Neuron digest 16 Dec 2026 |
+| 8.1x output tokens per active user, top 10% vs typical (middle 10%) ChatGPT Enterprise firms; 4.9x in May; tokens not business value | "8.1x as many output tokens per active user in November, up from 4.9x in May"; token volume does not directly measure business value | https://openai.com/signals/enterprise-data/ and https://openai.com/index/enterprise-ai-in-2027/ | 15 Dec 2026; Nov 2026 data | Two OpenAI pages agree; arrow-ai digest 15 Dec. Vendor's own customer data (labelled). |
+| UK Plan for Britain will treat AI as foundational; four Trusted AI guardrails (human control, transparency, independent verification, force for good); "humans must be able to spot when it goes wrong" | guardrail wording as quoted on the page | https://www.gov.uk/government/news/prime-minister-plan-for-britain-will-treat-ai-as-foundational-to-the-economy | 15 Dec 2026 (Prime Minister's Office) | On The Wire, 16 Dec 2026 |
+| Fake recruitment operation; job seekers in Zimbabwe, DR Congo, Ecuador; jobs such as drivers and technicians; recruited into Russian armed forces; disrupted by Anthropic, Meta, OpenAI; warning signs (one-off payment, app outside Play Store, told not to mention Russia/military at border) | "drivers, plumbers, and technicians"; one-year contracts with the Russian Armed Forces; Anthropic banned accounts, Meta removed network, OpenAI disrupted related activity | https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia | 15 Dec 2026 | The Neuron digest; Semafor 15 Dec 2026 (headline) |
+
+Labels: "For your job" lines on pages 3 and 4 are marked "my reading"; page 6 is "My take". Page 2 and 5 "For your job" lines are practical advice, not claims.
+Not used: Plan for Britain document itself (due 17 Dec, not yet published at build time); Google Gemini Titanium (CNBC page failed, primary not opened).
