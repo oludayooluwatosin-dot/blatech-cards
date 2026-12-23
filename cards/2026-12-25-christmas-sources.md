@@ -5,3 +5,10 @@
 - Armenian Patriarchate of Jerusalem keeps the Julian calendar, so 6 January falls on 19 January: https://www.vaticannews.va/de/welt/news/2026-01/betlehem-weihnachten-orthodox-armenier-kirche-christen-jesus.print.html ; dates also in https://www.jpost.com/Christian-News/Armenian-Church-in-Holy-Land-celebrates-latest-Christmas-in-the-world-577968
 - 13-day gap: computed (25 Dec Julian = 7 Jan; 6 Jan Julian = 19 Jan).
 - Belarus lists Orthodox (7 January) and Catholic (25 December) Christmas: https://president.gov.by/en/gosudarstvo/prazdniki
+
+## Second Christmas in July (12:00 card)
+- Night lengths: computed with ephem for every night of 2026, London and Katoomba (Blue Mountains). 25 Dec: London 16.1 h, Katoomba 9.6 h. 25 Jul: Katoomba 13.7 h.
+- Australia, 1980, Katoomba, Irish guests; "the story goes"; a local and hospitality tradition, not official: https://australianfoodtimeline.com.au/1980-christmas-in-july-in-the-blue-mountains/ and https://www.visitbluemountains.com.au/travel/entry/yule-love-our-yulefest-celebrations
+- South Africa, Cape Town restaurants and wine farms around 25 July (page is an older feature): https://www.capetownmagazine.com/christmas-in-july ; current: Time Out Cape Town 2025 listing.
+- America, Keystone Camp, Brevard, North Carolina, 24 and 25 July 1933: https://gardenandgun.com/christmas-july-story
+- Left out: New Zealand (only a weak source opened) and Antarctica (Midwinter's Day is not a Christmas).

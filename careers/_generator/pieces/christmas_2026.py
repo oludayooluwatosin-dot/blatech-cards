@@ -78,13 +78,14 @@ def greeting(mark):
 
 def star14(cx, cy, r, c, bg):
     """A 14-pointed star, engraved: each point has one solid and one hatched facet (the star in the Nativity grotto has 14 points)."""
-    o = "".join(f'<line x1="{cx+r*.5*math.sin(t):.1f}" y1="{cy-r*.5*math.cos(t):.1f}" x2="{cx+r*(.98 if j%2 else .8)*math.sin(t):.1f}" y2="{cy-r*(.98 if j%2 else .8)*math.cos(t):.1f}" stroke="{c}" stroke-width="1.3" opacity=".6"/>' for i in range(14) for j in range(1, 4) for t in [2*math.pi*(i+j/4)/14]); n = 14; ri = r*.36
+    fine = r > 80
+    o = "" if not fine else "".join(f'<line x1="{cx+r*.5*math.sin(t):.1f}" y1="{cy-r*.5*math.cos(t):.1f}" x2="{cx+r*(.98 if j%2 else .8)*math.sin(t):.1f}" y2="{cy-r*(.98 if j%2 else .8)*math.cos(t):.1f}" stroke="{c}" stroke-width="1.3" opacity=".6"/>' for i in range(14) for j in range(1, 4) for t in [2*math.pi*(i+j/4)/14]); n = 14; ri = r*.36
     for i in range(n):
         a = 2*math.pi*i/n; h = math.pi/n; rr = r
         T = (cx+rr*math.sin(a), cy-rr*math.cos(a)); A = (cx+ri*math.sin(a-h), cy-ri*math.cos(a-h)); B = (cx+ri*math.sin(a+h), cy-ri*math.cos(a+h)); O = (cx, cy)
         o += f'<polygon points="{T[0]:.1f},{T[1]:.1f} {B[0]:.1f},{B[1]:.1f} {O[0]:.1f},{O[1]:.1f}" fill="{c}"/>'
         o += f'<path d="M{O[0]:.1f} {O[1]:.1f}L{A[0]:.1f} {A[1]:.1f}L{T[0]:.1f} {T[1]:.1f}Z" fill="{bg}" stroke="{c}" stroke-width="1.6" stroke-linejoin="round"/>'
-        for k in range(1, 6):
+        for k in range(1, 6 if fine else 1):
             t = k/6; o += f'<line x1="{O[0]+(A[0]-O[0])*t:.1f}" y1="{O[1]+(A[1]-O[1])*t:.1f}" x2="{O[0]+(T[0]-O[0])*t:.1f}" y2="{O[1]+(T[1]-O[1])*t:.1f}" stroke="{c}" stroke-width="1.2"/>'
     return o
 
@@ -105,14 +106,48 @@ def three(mark):
     <h1 class="a" style="left:78px;top:62px;font:400 104px/1 Cas;letter-spacing:-.025em;color:#fff">In Bethlehem, Christmas<br>comes three times.</h1>{t}
     {sign(mark, True, "One line on the left for every day.<br>The two calendars are 13 days apart.")}''', bg)
 
+def nights(lat, lon):
+    """Hours from sunset to sunrise for each night of 2026, by evening date (computed)."""
+    out = []
+    for i in range(365):
+        d = dt.date(2026, 1, 1)+dt.timedelta(i); o = ephem.Observer(); o.lat, o.lon = lat, lon
+        o.date = ephem.Date(dt.datetime(d.year, d.month, d.day, 12)) - float(lon)/360
+        a = o.next_setting(ephem.Sun()); o.date = a; out.append((o.next_rising(ephem.Sun())-a)*24)
+    return out
+
+def july(mark):
+    """Every night of the year, London above and the Blue Mountains below: Christmas weather comes in July."""
+    v = V[mark]; bg = v["sky"]; up, dn = nights("51.5074", "-0.1278"), nights("-33.7125", "150.3119"); M, G, H = 560, 25, 13.6; o = ""
+    X = lambda i: 81.5+i*2.52; xm, ju = 358, 205
+    assert dt.date(2026,1,1)+dt.timedelta(xm) == dt.date(2026,12,25) and dt.date(2026,1,1)+dt.timedelta(ju) == dt.date(2026,7,25)
+    for i in range(365):
+        for h, sgn, key in ((up[i], -1, xm), (dn[i], 1, ju)):
+            on = i == key; y0 = M+sgn*G
+            o += f'<line x1="{X(i):.1f}" x2="{X(i):.1f}" y1="{y0}" y2="{y0+sgn*h*H:.1f}" stroke="{"#fff" if on else v["tint"]}" stroke-width="{4 if on else 1.25}" opacity="{1 if on else .8}"/>'
+    for m in range(1, 13): o += f'<text x="{X((dt.date(2026,m,15)-dt.date(2026,1,1)).days):.0f}" y="{M+9}" text-anchor="middle" font-family="CasT" font-style="italic" font-size="26" fill="{v["tint"]}">{dt.date(2026,m,1):%b}</text>'
+    yb = M+G+dn[ju]*H; yt = M-G-up[xm]*H
+    o += f'<circle cx="{X(xm):.0f}" cy="{yt:.0f}" r="52" fill="{bg}"/><circle cx="{X(ju):.0f}" cy="{yb+10:.0f}" r="62" fill="{bg}"/>' + star14(X(xm), yt, 50, "#fff", bg) + star14(X(ju), yb+10, 60, "#fff", bg)
+    t = lambda x, y, w, a="start", f="600", c="#fff": f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{a}" font-family="Sch" font-weight="{f}" font-size="27" fill="{c}">{w}</text>'
+    o += t(X(171), yt+92, "Nights in London", "middle") + t(X(xm)-70, yt+2, "25 December", "end") + t(80, yb+30, "Nights in the Blue Mountains") + t(X(ju)+80, yb+26, "25 July")
+    cols = [("Australia, 1980", "The story goes: Irish guests missed the cold, so a hotel made Christmas."),
+            ("South Africa", "Cape Town restaurants and wine farms decorate again around 25 July."),
+            ("America, 1933", "A girls’ summer camp in North Carolina held one, with carols and cotton snow.")]
+    c = "".join(f'<div><div style="font:400 44px/1.05 Cas;letter-spacing:-.015em;color:#fff;border-top:2px solid {v["tint"]};padding-top:18px">{a}</div><p style="font:400 26px/1.36 Sch;color:{v["tint"]};margin-top:12px">{b}</p></div>' for a, b in cols)
+    print(mark, "nights 25 Dec London %.1f, 25 Jul Katoomba %.1f, 25 Dec Katoomba %.1f" % (up[xm], dn[ju], dn[xm]))
+    return page("", f'''<svg class="a" style="left:0;top:0" width="1080" height="1350">{o}</svg>
+    <h1 class="a" style="left:78px;top:58px;font:400 98px/1.02 Cas;letter-spacing:-.025em;color:#fff">Did you know Australia<br>has a second Christmas?</h1>
+    <p class="a" style="left:80px;right:60px;top:868px;font:italic 400 32px/1.38 CasT;color:#fff">December is midsummer there. So when the cold nights<br>come, some people do it all again. It isn’t an official holiday.</p>
+    <div class="a" style="left:80px;right:80px;top:988px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:38px">{c}</div>
+    {sign(mark, True, "One line for every night of 2026.")}''', bg)
+
 if __name__ == "__main__":
     (HERE/"out").mkdir(exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for name, f in (("greeting", greeting), ("three", three)):
+        for name, f in (("greeting", greeting), ("three", three), ("july", july)):
             for mark in V:
                 pg = b.new_page(viewport=dict(width=1080, height=1350)); pg.set_content(doc([f(mark)], F)); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
                 pg.locator("section").screenshot(path=str(HERE/f"out/xmas-{name}-{mark}.png"))
         b.close()
-    ims = [Image.open(HERE/f"out/xmas-{n}-{m}.png").convert("RGB") for n in ("greeting", "three") for m in V]
-    W = Image.new("RGB", (2200, 2740), "#888"); [W.paste(im, ((i%2)*1120, (i//2)*1390)) for i, im in enumerate(ims)]; W.save(HERE/"out/xmas-sheet.png")
+    ims = [Image.open(HERE/f"out/xmas-{n}-{m}.png").convert("RGB") for n in ("greeting", "three", "july") for m in V]
+    W = Image.new("RGB", (2200, 4130), "#888"); [W.paste(im, ((i%2)*1120, (i//2)*1390)) for i, im in enumerate(ims)]; W.save(HERE/"out/xmas-sheet.png")
