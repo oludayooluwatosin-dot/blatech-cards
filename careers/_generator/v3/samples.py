@@ -41,7 +41,7 @@ editorial = """
  <div style="position:absolute;left:84px;right:84px;top:70px;bottom:190px;display:flex;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1B1A2E;padding-bottom:18px">
    <span style="font-family:Grotesk;font-weight:700;font-size:22px;letter-spacing:.22em">CAREER NOTES</span>
-   <span style="font-family:Instrument;font-style:italic;font-size:28px">No. 22 &middot; on getting promoted</span>
+   <span style="font-family:Instrument;font-style:italic;font-size:28px">on getting promoted</span>
   </div>
   <div style="border-bottom:1px solid #1B1A2E;height:6px"></div>
   <div style="margin-top:80px;font-size:92px;line-height:1.04;letter-spacing:-.035em;white-space:nowrap">Mentors talk <i style="color:#8E1F42">to</i> you.<br>Sponsors talk <i style="color:#8E1F42">about</i> you.</div>
@@ -198,7 +198,7 @@ dictionary = """
   <i>Compare</i> &rarr; large language model. &nbsp;<i>Think of</i> a specialist van rather than a lorry.
  </div>
  <div style="position:absolute;left:96px;right:96px;bottom:62px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1C1B19;padding-top:16px;font-family:Grotesk;font-size:18px;color:#6E675A">
-  <span>Word of the day &middot; 23 December 2026</span><span style="font-family:Instrument;font-style:italic;font-size:32px;color:#1C1B19">compiled by Oludayo Oluwatosin</span>
+  <span>23 December 2026</span><span style="font-family:Instrument;font-style:italic;font-size:32px;color:#1C1B19">compiled by Oludayo Oluwatosin</span>
  </div>
 </div>"""
 
