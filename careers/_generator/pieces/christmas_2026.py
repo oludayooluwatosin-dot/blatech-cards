@@ -129,25 +129,58 @@ def july(mark):
     o += f'<circle cx="{X(xm):.0f}" cy="{yt:.0f}" r="52" fill="{bg}"/><circle cx="{X(ju):.0f}" cy="{yb+10:.0f}" r="62" fill="{bg}"/>' + star14(X(xm), yt, 50, "#fff", bg) + star14(X(ju), yb+10, 60, "#fff", bg)
     t = lambda x, y, w, a="start", f="600", c="#fff": f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{a}" font-family="Sch" font-weight="{f}" font-size="27" fill="{c}">{w}</text>'
     o += t(X(171), yt+92, "Nights in London", "middle") + t(X(xm)-70, yt+2, "25 December", "end") + t(80, yb+30, "Nights in the Blue Mountains") + t(X(ju)+80, yb+26, "25 July")
-    cols = [("Australia, 1980", "The story goes: Irish guests missed the cold, so a hotel made Christmas."),
-            ("South Africa", "Cape Town restaurants and wine farms decorate again around 25 July."),
-            ("America, 1933", "A girls’ summer camp in North Carolina held one, with carols and cotton snow.")]
-    c = "".join(f'<div><div style="font:400 44px/1.05 Cas;letter-spacing:-.015em;color:#fff;border-top:2px solid {v["tint"]};padding-top:18px">{a}</div><p style="font:400 26px/1.36 Sch;color:{v["tint"]};margin-top:12px">{b}</p></div>' for a, b in cols)
+    cols = [("How it started", "The story goes that in 1980, Irish guests at a Blue Mountains hotel missed a cold Christmas. So the hotel cooked them one in winter."),
+            ("Cape Town does it too", "Christmas is still 25 December. But in July, some restaurants and wine farms serve a Christmas dinner, just for the fun of it.")]
+    c = "".join(f'<div><div style="font:400 50px/1.05 Cas;letter-spacing:-.015em;color:#fff;border-top:2px solid {v["tint"]};padding-top:18px">{a}</div><p style="font:400 28px/1.38 Sch;color:{v["tint"]};margin-top:12px">{b}</p></div>' for a, b in cols)
     print(mark, "nights 25 Dec London %.1f, 25 Jul Katoomba %.1f, 25 Dec Katoomba %.1f" % (up[xm], dn[ju], dn[xm]))
     return page("", f'''<svg class="a" style="left:0;top:0" width="1080" height="1350">{o}</svg>
     <h1 class="a" style="left:78px;top:58px;font:400 98px/1.02 Cas;letter-spacing:-.025em;color:#fff">Did you know Australia<br>has a second Christmas?</h1>
     <p class="a" style="left:80px;right:60px;top:868px;font:italic 400 32px/1.38 CasT;color:#fff">December is midsummer there. So when the cold nights<br>come, some people do it all again. It isn’t an official holiday.</p>
-    <div class="a" style="left:80px;right:80px;top:988px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:38px">{c}</div>
+    <div class="a" style="left:80px;right:80px;top:988px;display:grid;grid-template-columns:1fr 1fr;gap:44px">{c}</div>
     {sign(mark, True, "One line for every night of 2026.")}''', bg)
+
+def moon(cx, cy, r, lit, v, key):
+    """A waning moon as seen from the north (lit on the left). lit is 0..1. The seas are stippled, positions approximate."""
+    k = 2*lit-1; o = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{v["bg"]}" opacity=".55"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{v["tint"]}" stroke-width="1.6"/>'
+    if lit > .003:
+        o += f'<path d="M{cx} {cy-r}A{r} {r} 0 0 0 {cx} {cy+r}A{abs(r*k):.2f} {r} 0 0 {0 if k > 0 else 1} {cx} {cy-r}Z" fill="#fff"/>'
+        seas = [(-.32,-.42,.30,.24),(.18,-.38,.19,.17),(.34,-.12,.24,.19),(.66,-.28,.11,.14),(.56,.10,.13,.19),(-.62,-.05,.22,.42),(-.18,.36,.22,.17),(-.46,.38,.13,.12),(.34,.22,.13,.10)]
+        rnd = random.Random(7); n = 0
+        while n < 1000:
+            x, y = rnd.uniform(-1, 1), rnd.uniform(-1, 1)
+            if x*x+y*y > .93: continue
+            d = max((1-((x-a)/w)**2-((y-b)/h)**2) for a, b, w, h in seas)
+            if d <= 0 or rnd.random() > .35+d: continue
+            n += 1
+            if x < k*math.sqrt(1-y*y)-.03: o += f'<circle cx="{cx+x*r:.1f}" cy="{cy+y*r:.1f}" r="1.5" fill="{v["tint"]}" opacity=".62"/>'
+    return o
+
+def twice(mark):
+    """25 December to 7 January is exactly fourteen days: the real moon on each, from just past full to new."""
+    v = V[mark]; bg = v["sky"]; o = ""; r = 55; ph = []
+    for i in range(14):
+        d = dt.date(2026, 12, 25)+dt.timedelta(i); m = ephem.Moon(ephem.Date(dt.datetime(d.year, d.month, d.day, 18))); lit = m.phase/100; ph.append(round(m.phase, 1))
+        x, y = 80+r+(i%7)*(920-2*r)/6, 436+(i//7)*222; key = i in (0, 13)
+        o += moon(round(x, 1), y, r, lit, v, key)
+        if key: o += "".join(f'<line x1="{x+(r+8)*math.sin(a):.1f}" y1="{y-(r+8)*math.cos(a):.1f}" x2="{x+(r+(13 if j%2 else 19))*math.sin(a):.1f}" y2="{y-(r+(13 if j%2 else 19))*math.cos(a):.1f}" stroke="#fff" stroke-width="2"/>' for j in range(56) for a in [2*math.pi*j/56] if j < 23 or j > 33)
+        o += f'<text x="{x:.0f}" y="{y+r+42}" text-anchor="middle" font-family="Sch" font-weight="{600 if key else 400}" font-size="{30 if key else 26}" fill="{"#fff" if key else v["tint"]}">{d.day} {d:%b}</text>'
+    print(mark, "moon % lit at 18:00 UTC:", ph, "new moon", ephem.next_new_moon("2027/1/1"))
+    cols = [("Belarus", "Catholic Christmas and Orthodox Christmas are both days off."), ("Moldova", "7 January was the holiday. 25 December was added in 2013."), ("Eritrea", "The same two dates, and both are public holidays.")]
+    c = "".join(f'<div><div style="font:400 50px/1.05 Cas;letter-spacing:-.015em;color:#fff;border-top:2px solid {v["tint"]};padding-top:18px">{a}</div><p style="font:400 27px/1.38 Sch;color:{v["tint"]};margin-top:12px">{b}</p></div>' for a, b in cols)
+    return page("", f'''<svg class="a" style="left:0;top:0" width="1080" height="1350">{o}</svg>
+    <h1 class="a" style="left:78px;top:58px;font:400 104px/1 Cas;letter-spacing:-.025em;color:#fff">Some countries get<br>Christmas off twice.</h1>
+    <p class="a" style="left:80px;right:60px;top:820px;font:italic 400 32px/1.4 CasT;color:#fff">Two church calendars, two dates. This year the moon goes<br>from almost full to nothing while you wait for the second one.</p>
+    <div class="a" style="left:80px;right:80px;top:962px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:38px">{c}</div>
+    {sign(mark, True, "The real moon, night by night.")}''', bg)
 
 if __name__ == "__main__":
     (HERE/"out").mkdir(exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for name, f in (("greeting", greeting), ("three", three), ("july", july)):
+        for name, f in (("greeting", greeting), ("three", three), ("july", july), ("twice", twice)):
             for mark in V:
                 pg = b.new_page(viewport=dict(width=1080, height=1350)); pg.set_content(doc([f(mark)], F)); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
                 pg.locator("section").screenshot(path=str(HERE/f"out/xmas-{name}-{mark}.png"))
         b.close()
-    ims = [Image.open(HERE/f"out/xmas-{n}-{m}.png").convert("RGB") for n in ("greeting", "three", "july") for m in V]
-    W = Image.new("RGB", (2200, 4130), "#888"); [W.paste(im, ((i%2)*1120, (i//2)*1390)) for i, im in enumerate(ims)]; W.save(HERE/"out/xmas-sheet.png")
+    ims = [Image.open(HERE/f"out/xmas-{n}-{m}.png").convert("RGB") for n in ("greeting", "three", "july", "twice") for m in V]
+    W = Image.new("RGB", (2200, 5520), "#888"); [W.paste(im, ((i%2)*1120, (i//2)*1390)) for i, im in enumerate(ims)]; W.save(HERE/"out/xmas-sheet.png")

@@ -10,5 +10,12 @@
 - Night lengths: computed with ephem for every night of 2026, London and Katoomba (Blue Mountains). 25 Dec: London 16.1 h, Katoomba 9.6 h. 25 Jul: Katoomba 13.7 h.
 - Australia, 1980, Katoomba, Irish guests; "the story goes"; a local and hospitality tradition, not official: https://australianfoodtimeline.com.au/1980-christmas-in-july-in-the-blue-mountains/ and https://www.visitbluemountains.com.au/travel/entry/yule-love-our-yulefest-celebrations
 - South Africa, Cape Town restaurants and wine farms around 25 July (page is an older feature): https://www.capetownmagazine.com/christmas-in-july ; current: Time Out Cape Town 2025 listing.
-- America, Keystone Camp, Brevard, North Carolina, 24 and 25 July 1933: https://gardenandgun.com/christmas-july-story
+- (Removed from v2 of the card, July is summer there) America, Keystone Camp, Brevard, North Carolina, 24 and 25 July 1933: https://gardenandgun.com/christmas-july-story
 - Left out: New Zealand (only a weak source opened) and Antarctica (Midwinter's Day is not a Christmas).
+- Cape Town, current evidence: seven Christmas in July 2025 events (Cape Grace hotel, Al's Place, Steenberg, Simonsig wine farm and others): https://www.timeout.com/cape-town/things-to-do/christmas-in-july-2025-whats-on-in-cape-town-this-winter ; also 19 July 2026 at Benguela Cove wine estate, Western Cape: https://www.food-blog.co.za/christmas-in-july-lunch-at-benguela-cove-a-winter-table-worth-the-drive/
+
+## Christmas off twice (26 Dec card)
+- Belarus: 7 January (Orthodox) and 25 December (Catholic) both non-working days in 2026: https://verkhnedvinsk.vitebsk-region.gov.by/novosti-oblasti-item-6763-pravitelstvo-opredelilo-kak-belorusy-budut-otdykhat-i-rabotat-v-2026-godu/en
+- Moldova: 7 and 8 January and 25 December non-working; 25 December added by Parliament on 20 Dec 2013: https://ipn.md/en/december-25-is-officially-nonworking-day/ and https://ipn.md/en/113-rest-days-on-weekends-and-holidays-in-2025-7967_1110407.html . 24% celebrate twice (IMAS survey, 2013): https://www.moldova.org/en/moldovan-people-celebrate-christmas-twice/
+- Eritrea: both listed as public holidays: https://www.timeanddate.com/holidays/eritrea ; Al Jazeera (7 Jan 2026) says some regions of Eritrea have both. No official Eritrean page opened.
+- Moon: ephem, 18:00 UTC each day; 95.7% lit on 25 Dec, 0.1% on 7 Jan; new moon 7 Jan 2027, 20:24 UTC. Lunar seas drawn approximately.
