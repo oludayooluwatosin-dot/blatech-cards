@@ -36,7 +36,7 @@ def handover(mark):
 def mentor(mark):
     k = Editorial(mark)
     return k, [
-        k.cover("No. 07", "Careers", "Your mentor<br>gives advice.<br><em>Who says your<br>name in the room?</em>",
+        k.cover("Careers", "December 2026", "Your mentor<br>gives advice.<br><em>Who says your<br>name in the room?</em>",
                 "On the people who grow you, the people who move you, and how to ask for the second kind.", size=136),
         k.page("The idea",
                k.p("Sylvia Ann Hewlett made the point in 2013: a mentor is a sounding board. They talk <i>to</i> you. A sponsor spends their own standing to put you forward for something specific. They talk <i>about</i> you.", 32, 0, drop=True) +
