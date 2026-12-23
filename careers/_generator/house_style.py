@@ -1,22 +1,17 @@
-"""House style v2 (agreed with Tosin 23 Dec 2026). Use for every post built from 24 Dec 2026.
+"""House style v2 kits for careers posts. The ONE rulebook is claude/voice-and-style-guide.md in the
+"Blatech Tech+AI Vocabulary" project: if anything here disagrees with it, the guide wins.
 
-Three looks, chosen by content type, so the feed never looks templated:
-  Workshop  (signature look) - AI at work, interview, soft skills, frameworks
-  Editorial ("The Connector") - careers insight, careers carousel, AI this week
-  Poster                     - vocabulary cards (vocab_card_html) and single striking stats
-Personal version: Tosin's name; Blatech version: logo on a white chip and Blatech colours only
-(Blue #1B4FBF, Wine #8E1F42, Ink, Paper, Midnight, White).
-
-Variety rules (see claude/voice-and-style-guide.md in the project):
-  - never the same look two posts in a row on a channel; vary the cover layout (cover_variant)
-  - vary labels: no fixed "My take:" / "Your turn:" prefixes on every post
-  - one accent per page; handwriting only for short notes (max 6 words), never body text
+  Workshop  - AI at work, interview, soft skills, frameworks
+  Editorial - careers insight, careers carousel, AI this week ("The Connector" header; no issue numbers)
+  Word cards are NOT built here: use cards/_generator/ (one idea per word). vocab_card_html below is retired.
+Personal version: Tosin's name; Blatech version: the logo, small, and Blatech colours only.
+No pill labels, rounded panels, gradients, "Word of the day" or "In practice" boxes, invented issue numbers or dates.
 
 Usage:
-  from house_style import Workshop, Editorial, Poster, render
+  from house_style import Workshop, Editorial, render
   k = Workshop("personal")
-  pages = [k.cover("Interview", "Tell me about a time...", notes=[...]), k.page("02 . The weak answer", inner, source="...")]
-  render("2026-12-28-1200-slug", pages, outdir)  -> slide-NN.png, carousel.pdf, prints overlap check
+  pages = [k.cover("Interview", "Tell me about a time..."), k.page("The weak answer", inner, source="...")]
+  render("2026-12-28-1200-slug", pages, k)  -> out/<slug>/<mark>/slide-NN.png, carousel.pdf, overlap check
 """
 import base64, pathlib, asyncio, html as _h
 
@@ -42,7 +37,7 @@ section{width:1080px;height:1350px;position:relative;overflow:hidden}
 .body{position:absolute;top:170px;left:72px;right:72px}
 .src{position:absolute;left:72px;right:72px;bottom:140px;font-family:'Grot';font-size:17px;line-height:1.4}
 .ft{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center}
-.chip{display:inline-flex;align-items:center;background:#fff;border-radius:14px;padding:10px 16px}.chip img{height:44px}
+.chip{display:inline-flex;align-items:center;background:#fff;padding:8px 12px}.chip img{height:36px}
 .mono{font-family:'Mono';letter-spacing:.06em;text-transform:uppercase}
 """
 
@@ -80,7 +75,7 @@ class Workshop(Kit):
 .ws .hand{{font-family:'Hand';font-weight:700;color:{c['ac']}}}
 .ws .mk{{background:linear-gradient(transparent 58%,{c['mark']} 58%,{c['mark']} 92%,transparent 92%)}}
 .ws .note{{display:inline-block;padding:30px 34px;font-family:'Hand';font-weight:700;font-size:44px;line-height:1.08;box-shadow:0 10px 24px rgba(0,0,0,.12);color:#1C2433}}
-.ws .card{{border:2px solid {c['tx']};border-radius:6px;padding:30px 36px;font-size:30px;line-height:1.4;background:#fff}}
+.ws .card{{border:2px solid {c['tx']};border-radius:0;padding:30px 36px;font-size:30px;line-height:1.4;background:#fff}}
 .ws .lab{{font-family:'Mono';font-size:18px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;color:{c['mu']}}}
 .ws p{{font-size:30px;line-height:1.42}}
 .ws .row{{display:flex;gap:26px;padding:18px 0;border-top:2px dashed {c['grid']}}}.ws .row b{{flex:none;font-family:'Brico';font-weight:800;color:{c['ac']}}}"""
@@ -154,9 +149,10 @@ class Editorial(Kit):
         """News list: items (date, who, text)."""
         return f'<div style="margin-top:{top}px">' + "".join(
             f'<div style="display:grid;grid-template-columns:210px 1fr;gap:28px;padding:22px 0;border-top:1px solid currentColor"><div class="lab" style="margin:4px 0 0;color:{self.c["ac"]}">{d}<br><span style="opacity:.7">{w}</span></div><div style="font-size:{size}px;line-height:1.4">{t}</div></div>' for d, w, t in items) + "</div>"
-    def cover(self, issue, date, title_html, standfirst, size=148):
+    def cover(self, section, date, title_html, standfirst, size=148):
+        """section: e.g. 'Careers'. date: the real month or date, or ''. Never an issue number."""
         inner = self.h(title_html, size, 40) + self.p(standfirst, 32, 54, maxw=760)
-        return self._cover(f"The Connector &middot; {issue}", date, inner)
+        return self._cover(f"The Connector &middot; {section}", date, inner)
     def _cover(self, l, r, inner):
         def build(n, total):
             c = self.c
@@ -199,7 +195,8 @@ class Poster(Kit):
 
 # =============================================================== Poster vocabulary card (single image)
 def vocab_card_html(c, visual_svg, mark="personal", ground=0):
-    """c: dict(tag, word, definition, note, practice). visual_svg: the 936-wide SVG from gen_cards VISUALS.
+    """RETIRED 23 Dec 2026 (voice-and-style-guide.md section 1): do not use for new cards; use cards/_generator/.
+    c: dict(tag, word, definition, note, practice). visual_svg: the 936-wide SVG from gen_cards VISUALS.
     ground rotates 0..2. Returns a full HTML document for one 1080x1350 card."""
     k = Poster(mark); bg, fg, ac = k.c["grounds"][ground % 3]
     n = len(c["word"])

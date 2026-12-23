@@ -3,7 +3,7 @@ python3 samples_house_style.py  -> out/sample-*/{personal,blatech}/
 """
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from house_style import Workshop, Editorial, render, vocab_card_html, render_card
+from house_style import Workshop, Editorial, render
 
 # ---------- Workshop: soft skills (4 pages)
 def handover(mark):
@@ -71,11 +71,4 @@ if __name__ == "__main__":
         for m in ("personal", "blatech"):
             k, pages = fn(m)
             bad += render(name, pages, k)
-    card = dict(tag="BA vocabulary", word="Endpoint", definition="A specific address where an API receives requests for one particular resource or function.",
-                note="Each endpoint is one address for one job. Illustrative.",
-                practice="Hypothetical: a supplier's API lists GET and POST for appointments but nothing to cancel one. The analyst raises the gap before the contract is signed.")
-    (out / "sample-poster-vocab").mkdir(parents=True, exist_ok=True)
-    for g in range(3):
-        for m in ("personal", "blatech"):
-            bad += render_card(vocab_card_html(card, ENDPOINT_SVG, m, g), out / "sample-poster-vocab" / f"endpoint-{m}-g{g}.png")
     print("overlaps:", bad)
