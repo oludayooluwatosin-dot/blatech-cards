@@ -3,6 +3,7 @@
 
   Workshop  - AI at work, interview, soft skills, frameworks
   Editorial - careers insight, careers carousel, AI this week ("The Connector" header; no issue numbers)
+  BOTH KITS ARE A FALLBACK. First try to draw the idea itself: see careers/_generator/pieces/year_2027.py.
   Word cards are NOT built here: use cards/_generator/ (one idea per word). vocab_card_html below is retired.
 Personal version: Tosin's name; Blatech version: the logo, small, and Blatech colours only.
 No pill labels, rounded panels, gradients, "Word of the day" or "In practice" boxes, invented issue numbers or dates.
@@ -116,7 +117,7 @@ class Workshop(Kit):
 class Editorial(Kit):
     name = "ed"
     PAL = {
-        "personal": dict(bg="#F4EEE3", tx="#1A1714", mu="#6B6258", ac="#B23A1E", alt="#1A1714", alt_tx="#F4EEE3", alt_mu="#B9AE9F"),
+        "personal": dict(bg="#FBF7F8", tx="#1D1D1F", mu="#6B5A60", ac="#8E1F42", alt="#8E1F42", alt_tx="#FFFFFF", alt_mu="#E9B9C7"),
         "blatech":  dict(bg="#F5F5F7", tx="#1D1D1F", mu="#6E6E73", ac="#8E1F42", alt="#0B0D14", alt_tx="#F5F5F7", alt_mu="#9AA0AE"),
     }
     def css(self):
@@ -124,6 +125,7 @@ class Editorial(Kit):
         return f""".ed{{font-family:'Grot'}}
 .ed h1,.ed h2{{font-family:'Serif';font-weight:400;letter-spacing:-.02em;line-height:.94}}
 .ed em{{font-style:italic;color:{c['ac']}}}
+.ed.dk em{{color:inherit}}
 .ed .rule{{border-top:2px solid currentColor}}
 .ed p{{font-size:31px;line-height:1.44}}
 .ed .drop::first-letter{{font-family:'Serif';float:left;font-size:148px;line-height:.8;padding:8px 14px 0 0;color:{c['ac']}}}
@@ -164,7 +166,7 @@ class Editorial(Kit):
         if dark:
             def build(n, total):
                 src = f'<div class="src" style="color:{c["alt_mu"]}">{source}</div>' if source else ""
-                return (f'<section class="ed" style="background:{c["alt"]};color:{c["alt_tx"]}"><div class="hd" style="color:{c["alt_tx"]}"><span>The Connector &middot; {label}</span><span>{n:02d} / {total:02d}</span></div>'
+                return (f'<section class="ed dk" style="background:{c["alt"]};color:{c["alt_tx"]}"><div class="hd" style="color:{c["alt_tx"]}"><span>The Connector &middot; {label}</span><span>{n:02d} / {total:02d}</span></div>'
                         f'<div class="body">{inner}</div>{src}{self.footer(n == total, c["alt"], c["alt_tx"])}</section>')
             return build
         def build(n, total):
