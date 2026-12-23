@@ -1,0 +1,7 @@
+# Sources: Christmas Day 2026 (opened 23 Dec 2026)
+- Sky: computed for 25 Dec 2026, 21:00 UTC (21:00 London, 22:00 Lagos). Stars: d3-celestial catalogue to magnitude 6 (BSD-3). Moon (95% lit), Jupiter, Saturn: ephem. Moon drawn larger than scale; Milky Way band is a computed approximation.
+- Full moon 24 Dec 2026, 01:28 UTC: ephem.
+- Bethlehem, 25 December (Catholic, Protestant), 7 January (Orthodox), 18/19 January (Armenian): https://www.newarab.com/features/christmas-comes-three-times-year-bethlehem
+- Armenian Patriarchate of Jerusalem keeps the Julian calendar, so 6 January falls on 19 January: https://www.vaticannews.va/de/welt/news/2026-01/betlehem-weihnachten-orthodox-armenier-kirche-christen-jesus.print.html ; dates also in https://www.jpost.com/Christian-News/Armenian-Church-in-Holy-Land-celebrates-latest-Christmas-in-the-world-577968
+- 13-day gap: computed (25 Dec Julian = 7 Jan; 6 Jan Julian = 19 Jan).
+- Belarus lists Orthodox (7 January) and Catholic (25 December) Christmas: https://president.gov.by/en/gosudarstvo/prazdniki
