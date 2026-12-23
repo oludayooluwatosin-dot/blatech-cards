@@ -160,18 +160,18 @@ def twice(mark):
     v = V[mark]; bg = v["sky"]; o = ""; r = 55; ph = []
     for i in range(14):
         d = dt.date(2026, 12, 25)+dt.timedelta(i); m = ephem.Moon(ephem.Date(dt.datetime(d.year, d.month, d.day, 18))); lit = m.phase/100; ph.append(round(m.phase, 1))
-        x, y = 80+r+(i%7)*(920-2*r)/6, 436+(i//7)*222; key = i in (0, 13)
-        o += moon(round(x, 1), y, r, lit, v, key)
-        if key: o += "".join(f'<line x1="{x+(r+8)*math.sin(a):.1f}" y1="{y-(r+8)*math.cos(a):.1f}" x2="{x+(r+(13 if j%2 else 19))*math.sin(a):.1f}" y2="{y-(r+(13 if j%2 else 19))*math.cos(a):.1f}" stroke="#fff" stroke-width="2"/>' for j in range(56) for a in [2*math.pi*j/56] if j < 23 or j > 33)
-        o += f'<text x="{x:.0f}" y="{y+r+42}" text-anchor="middle" font-family="Sch" font-weight="{600 if key else 400}" font-size="{30 if key else 26}" fill="{"#fff" if key else v["tint"]}">{d.day} {d:%b}</text>'
+        x, y = 80+r+14+(i%7)*(920-2*r-28)/6, 446+(i//7)*206; key = i in (0, 13)
+        o += star14(x, y, 74, "#fff", bg) if key else moon(round(x, 1), y, r-7, lit, v, key)
+        o += f'<text x="{x:.0f}" y="{y+r+(50 if key else 38)}" text-anchor="middle" font-family="Sch" font-weight="{600 if key else 400}" font-size="{30 if key else 25}" fill="{"#fff" if key else v["tint"]}">{d.day} {d:%b}</text>'
+        if key: o += f'<text x="{80 if i == 0 else 1000}" y="{y-94 if i == 0 else y+r+92}" text-anchor="{"start" if i == 0 else "end"}" font-family="CasT" font-style="italic" font-size="36" fill="#fff">{"Christmas Day" if i == 0 else "Christmas Day, again"}</text>'
     print(mark, "moon % lit at 18:00 UTC:", ph, "new moon", ephem.next_new_moon("2027/1/1"))
     cols = [("Belarus", "Catholic Christmas and Orthodox Christmas are both days off."), ("Moldova", "7 January was the holiday. 25 December was added in 2013."), ("Eritrea", "The same two dates, and both are public holidays.")]
     c = "".join(f'<div><div style="font:400 50px/1.05 Cas;letter-spacing:-.015em;color:#fff;border-top:2px solid {v["tint"]};padding-top:18px">{a}</div><p style="font:400 27px/1.38 Sch;color:{v["tint"]};margin-top:12px">{b}</p></div>' for a, b in cols)
     return page("", f'''<svg class="a" style="left:0;top:0" width="1080" height="1350">{o}</svg>
     <h1 class="a" style="left:78px;top:58px;font:400 104px/1 Cas;letter-spacing:-.025em;color:#fff">Some countries get<br>Christmas off twice.</h1>
-    <p class="a" style="left:80px;right:60px;top:820px;font:italic 400 32px/1.4 CasT;color:#fff">Two church calendars, two dates. This year the moon goes<br>from almost full to nothing while you wait for the second one.</p>
-    <div class="a" style="left:80px;right:80px;top:962px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:38px">{c}</div>
-    {sign(mark, True, "The real moon, night by night.")}''', bg)
+    <p class="a" style="left:80px;right:60px;top:836px;font:400 31px/1.42 Sch;color:#fff">Some churches there celebrate on 25 December. Others follow<br>an older calendar, so their Christmas falls on 7 January.</p>
+    <div class="a" style="left:80px;right:80px;top:972px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:38px">{c}</div>
+    {sign(mark, True, "In between: 12 nights, with the real moon for each.")}''', bg)
 
 if __name__ == "__main__":
     (HERE/"out").mkdir(exist_ok=True)
