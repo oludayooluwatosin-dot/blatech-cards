@@ -134,7 +134,50 @@ def play(m):
       <div class="a" style="left:80px;right:80px;bottom:150px;font:italic 400 36px/1.45 Cas;color:{WINE}">(Fill it in with something that really happened. Say it out loud twice before the interview.)</div>
       <div class="a" style="left:80px;right:80px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font:400 24px Cas;color:#5B5B60">{logo(58)}<span>Structure: STAR method, DDI, 1974</span><span>4</span></div>''',WHITE))
     return doc(P,F)
-ALL=dict(slm=slm,grounding=grounding,observability=observability,retry=retry,overfit=overfit,failure=failure,corr=corr,play=play)
+
+def cot(m):
+    F=face("space-grotesk","SG",[400,500,700])+face("instrument-serif","IS",[400],("normal","italic"))
+    T=["#E4ECFA","#C3D3F2","#8FAAE6",BLUE]
+    def step(i,x,y,h,fg,n,label,calc,res):
+        return f'''<div class="a" style="left:{x}px;right:0;top:{y}px;height:{h}px;background:{T[i]};color:{fg}">
+        <div class="a" style="left:34px;top:0;bottom:0;display:flex;align-items:center;font:400 130px/1 IS;font-style:italic;letter-spacing:-.02em">{n}</div>
+        <div class="a" style="left:116px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center"><div style="font:500 30px/1.2 SG;opacity:.8">{label}</div><div style="font:700 56px/1.1 SG;letter-spacing:-.03em;margin-top:6px;white-space:nowrap">{calc}<span style="margin:0 .25em">=</span>{res}</div></div></div>'''
+    H=178; y0=250
+    b=f'''<div class="a" style="left:60px;right:60px;top:52px;color:{INK}"><div style="font:500 27px/1 SG;color:#5B5B60;letter-spacing:.02em">A made-up question</div>
+      <p style="font:500 45px/1.2 SG;letter-spacing:-.025em;margin-top:14px">Four cinema tickets at £8.50 and two drinks at £3. How much change from £50?</p></div>
+    {step(0,0,y0,H,INK,1,"Tickets","4 × £8.50","£34")}
+    {step(1,190,y0+H,H,INK,2,"Drinks","2 × £3","£6")}
+    {step(2,380,y0+2*H,H,INK,3,"Total","£34 + £6","£40")}
+    <div class="a" style="left:570px;right:0;top:{y0+3*H}px;height:{H}px;background:{BLUE};color:#fff">
+        <div class="a" style="left:34px;top:0;bottom:0;display:flex;align-items:center;font:italic 400 130px/1 IS">4</div>
+        <div class="a" style="left:116px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center"><div style="font:500 30px/1.2 SG;opacity:.85">Change: £50 − £40</div><div style="font:700 112px/.95 SG;letter-spacing:-.05em;margin-top:2px">£10</div></div></div>
+    <div class="a" style="left:60px;top:{y0+3*H+22}px;width:480px;color:{WINE}"><div style="font:italic 400 38px/1.2 IS;color:{WINE}">Straight to the answer</div><div style="font:700 104px/1 SG;letter-spacing:-.02em;margin-top:4px;">£15?</div></div>
+    <svg class="a" style="left:0;top:0" width="1080" height="1350" fill="none" stroke="{WINE}" stroke-width="9" stroke-linecap="round"><path d="M52 950 C150 925 250 892 352 858"/></svg>
+    <div class="a" style="left:60px;top:{y0+2*H+30}px;width:300px;font:italic 400 34px/1.3 IS;color:{INK}">Without the steps, calculations and logic often go wrong.</div>
+    <div class="a" style="left:0;right:0;bottom:0;height:{1350-(y0+4*H)}px;background:{INK};color:#fff">
+      <h1 class="a" style="left:60px;top:34px;font:400 104px/.92 IS;letter-spacing:-.02em;white-space:nowrap">Chain-of-thought<br>prompting</h1>
+      <p class="a" style="left:60px;top:250px;width:640px;font:400 32px/1.36 SG">Asking an AI model to write out its steps before it gives the final answer.</p>
+      <div class="a" style="left:690px;right:60px;bottom:46px;display:flex;justify-content:flex-end">{me("#fff",INK,"SG",25)}</div></div>'''
+    return doc([page("",b,PAPER)],F)
+
+def slm2(m):
+    F=face("libre-caslon-display","CasD",[400])+face("schibsted-grotesk","Sch",[400,500,600,700])
+    W="#fff"
+    b=f'''<div class="a" style="left:0;top:0;width:1080px;height:900px;background:{BLUE}"></div>
+    <div class="a" style="left:0;top:440px;width:520px;height:460px;background:{WINE}"></div>
+    <div class="a" style="left:60px;top:54px;font:400 76px/1 CasD;color:{W};letter-spacing:-.01em">Large language model</div>
+    <div class="a" style="left:60px;top:148px;width:520px;font:500 30px/1.3 Sch;color:#DCE6FA">Copes with the complex, many-step jobs. Costs more to run.</div>
+    <div class="a" style="left:380px;top:290px;width:640px;height:400px;border:5px dashed {W}"></div>
+    <div class="a" style="left:566px;top:322px;width:410px;font:600 38px/1.15 Sch;color:{W}">A complex job<span style="display:block;font:400 30px/1.3 Sch;margin-top:10px;color:#DCE6FA">Bigger than the small model can take on.</span></div>
+    <div class="a" style="left:48px;top:476px;width:320px;font:400 54px/1.02 CasD;color:{W}">Small<br>language model</div>
+    <div class="a" style="left:48px;top:726px;width:170px;height:130px;border:5px solid {W}"></div>
+    <div class="a" style="left:244px;top:728px;width:250px;font:600 32px/1.2 Sch;color:{W}">Sorting support tickets<span style="display:block;font:400 28px/1.3 Sch;margin-top:8px;color:#F3D3DD">Fits nicely.</span></div>
+    <div class="a" style="left:60px;right:60px;top:950px;color:{INK}">
+      <p style="font:600 46px/1.2 Sch;letter-spacing:-.02em;width:960px">A language model much smaller than a large one: cheaper and faster to run, often on modest hardware.</p>
+      <p style="font:400 37px/1.38 Sch;margin-top:20px;width:900px;color:#3A3A3F">The catch is the hard jobs. Give it a narrow one.</p></div>
+    <div class="a" style="left:60px;right:60px;bottom:40px;display:flex;justify-content:space-between;align-items:center">{logo(60)}<span style="font:400 24px Sch;color:#5B5B60">Shapes are made up, not to scale.</span></div>'''
+    return doc([page("",b,PAPER)],F)
+ALL=dict(slm2=slm2,cot=cot,slm=slm,grounding=grounding,observability=observability,retry=retry,overfit=overfit,failure=failure,corr=corr,play=play)
 if __name__=="__main__":
     want=sys.argv[1:] or list(ALL)
     with sync_playwright() as p:
