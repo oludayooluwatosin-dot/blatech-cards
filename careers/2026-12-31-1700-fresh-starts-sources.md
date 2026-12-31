@@ -17,6 +17,6 @@ Opinion: "My reading: For a career goal, choose the Monday. Midnight chooses you
 Study is from 2014 (older than 3 years): the date is on every page that carries data.
 
 Caption:
-By midnight a lot of us will have promised ourselves something. A 2014 study found goal sign-ups jump at New Year, and almost as much every Monday.
+By midnight a lot of us will have promised ourselves something. A 2014 study found goal sign-ups jump at New Year, and jump again every Monday.
 
 Which Monday are you starting on?
