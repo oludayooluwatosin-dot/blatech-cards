@@ -177,7 +177,61 @@ def slm2(m):
       <p style="font:400 37px/1.38 Sch;margin-top:20px;width:900px;color:#3A3A3F">The catch is the hard jobs. Give it a narrow one.</p></div>
     <div class="a" style="left:60px;right:60px;bottom:40px;display:flex;justify-content:space-between;align-items:center">{logo(60)}<span style="font:400 24px Sch;color:#5B5B60">Shapes are made up, not to scale.</span></div>'''
     return doc([page("",b,PAPER)],F)
-ALL=dict(slm2=slm2,cot=cot,slm=slm,grounding=grounding,observability=observability,retry=retry,overfit=overfit,failure=failure,corr=corr,play=play)
+
+def breaker(m):
+    F=face("bricolage-grotesque","Bri",[500,600,800])+face("jetbrains-mono","JB",[400,500])
+    # made-up calls: (label, seconds waited, kind)
+    calls=[("answered, 1 second",1,"ok")]+[("answered",1,"ok")]*2+[("no reply, 10 seconds",10,"bad")]+[("no reply",10,"bad")]*4+[("stopped at once",0.12,"stop")]*5+[("test call",1,"test"),("answered",1,"ok"),("answered",1,"ok")]
+    x0,top,rh=150,150,44; scale=58
+    rows=""; 
+    for i,(lab,sec,k) in enumerate(calls):
+        y=top+i*rh
+        col={"ok":BLUE,"bad":WINE,"stop":INK,"test":BLUE}[k]
+        w=max(sec*scale,7)
+        st=f"background:{col}" if k!="test" else f"background:repeating-linear-gradient(90deg,{BLUE} 0 6px,#fff 6px 12px)"
+        rows+=f'<div class="a" style="left:60px;top:{y}px;width:70px;font:500 25px/{rh-8}px JB;color:#5B5B60;text-align:right">{i+1}</div>'
+        rows+=f'<div class="a" style="left:{x0}px;top:{y}px;width:{w}px;height:{rh-8}px;{st}"></div>'
+        lx=x0+w+16
+        rows+=f'<div class="a" style="left:{lx}px;top:{y}px;font:400 25px/{rh-8}px JB;color:{col if k!="test" else BLUE};white-space:nowrap">{lab}</div>'
+    # threshold and bracket annotations
+    y_open=top+8*rh-4
+    b=f'''<div class="a" style="left:60px;top:44px;width:960px;font:500 25px/1.3 JB;color:#5B5B60">Made-up calls to an address lookup. Bar length: how long the form waited.</div>
+    {rows}
+    <div class="a" style="left:0;right:0;top:{y_open}px;height:0;border-top:4px solid {WINE}"></div>
+    <div class="a" style="left:{x0+390}px;top:{top-2}px;width:560px;font:600 36px/1.12 Bri;color:{WINE};letter-spacing:-.01em">Five failures in a row.<br>The breaker trips.</div>
+    <div class="a" style="left:{x0+400}px;top:{top+8*rh+16}px;width:500px;font:600 31px/1.2 Bri;color:{INK}">No call is made. The form lets people type the address instead.</div>
+    <div class="a" style="left:{x0+400}px;top:{top+13*rh+2}px;width:500px;font:600 29px/1.2 Bri;color:{BLUE}">One test, then back to normal.</div>
+    <div class="a" style="left:60px;right:60px;top:{top+16*rh+44}px;color:{INK}">
+      <h1 style="font:800 128px/.9 Bri;letter-spacing:-.04em">Circuit breaker</h1>
+      <p style="font:500 35px/1.34 Bri;margin-top:22px;width:900px">Stop calling a failing service once it keeps failing, give an answer straight away, and test now and then to see if it has recovered.</p></div>
+    <div class="a" style="left:60px;right:60px;bottom:40px;display:flex;justify-content:space-between;align-items:center">{logo(60)}<span style="font:400 24px JB;color:#5B5B60">Numbers are made up.</span></div>'''
+    return doc([page("",b,WHITE)],F)
+
+def ticks(m):
+    F=face("instrument-serif","IS",[400],("normal","italic"))+face("space-grotesk","SG",[400,500,700])
+    X0,X1=60,1020; n=64; step=(X1-X0)/n
+    dense="".join(f'<div class="a" style="left:{X0+i*step+2:.1f}px;top:0;width:{step-4:.1f}px;height:100%;background:{WINE}"></div>' for i in range(n))
+    at=[0,1,3,7,15,31,63]
+    sparse="".join(f'<div class="a" style="left:{X0+t*step+2:.1f}px;top:0;width:{step-4:.1f}px;height:100%;background:{BLUE}"></div>' for t in at)
+    gaps=""
+    for a,c,l in [(0,1,"1"),(1,3,"2"),(3,7,"4"),(7,15,"8"),(15,31,"16"),(31,63,"32")]:
+        mid=X0+(a+c)/2*step+step/2
+        gaps+=f'<div class="a" style="left:{mid-30:.1f}px;width:60px;top:8px;text-align:center;font:500 29px/1 SG;color:{BLUE}">{l}</div>'
+    ruler="".join(f'<div class="a" style="left:{X0+t*step+step/2-1:.1f}px;top:0;height:{14 if t%16 else 24}px;border-left:2px solid {INK}"></div>' for t in range(0,64,4))
+    lab="".join(f'<div class="a" style="left:{X0+t*step+step/2-30:.1f}px;width:60px;text-align:center;top:30px;font:500 25px/1 SG;color:{INK}">{t}</div>' for t in (0,16,32,48,63))
+    b=f'''<div class="a" style="left:60px;top:46px;width:960px;font:italic 400 40px/1.2 IS;color:#5B5B60">A payment fails. The app tries again. Here are the next 64 seconds, tries marked in colour.</div>
+    <div class="a" style="left:0;right:0;top:150px;height:350px">{dense}</div>
+    <div class="a" style="left:60px;top:516px;font:700 120px/1 SG;letter-spacing:-.05em;color:{WINE}">64 tries</div>
+    <div class="a" style="left:60px;top:650px;font:500 33px/1.2 SG;color:{INK}">Straight away, every second.</div>
+    <div class="a" style="left:0;right:0;top:760px;height:190px;background:#EEF1F8">{sparse}</div>
+    <div class="a" style="left:0;right:0;top:760px;height:0">{gaps.replace("top:8px","top:-34px")}</div>
+    <div class="a" style="left:0;right:0;top:958px;height:60px">{ruler}{lab}</div>
+    <div class="a" style="left:60px;top:1034px;font:700 120px/1 SG;letter-spacing:-.05em;color:{BLUE}">7 tries</div>
+    <div class="a" style="left:430px;top:1058px;width:590px;font:500 31px/1.25 SG;color:{INK}">Each wait twice as long as the last. The service gets room to recover.</div>
+    <div class="a" style="left:60px;top:1176px;font:italic 400 70px/1 IS;color:{INK}">Retry with exponential backoff</div>
+    <div class="a" style="left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;align-items:center">{me(INK,WHITE,"SG",24)}<span style="font:400 23px SG;color:#5B5B60">Seconds are made up.</span></div>'''
+    return doc([page("",b,WHITE)],F)
+ALL=dict(breaker=breaker,ticks=ticks,slm2=slm2,cot=cot,slm=slm,grounding=grounding,observability=observability,retry=retry,overfit=overfit,failure=failure,corr=corr,play=play)
 if __name__=="__main__":
     want=sys.argv[1:] or list(ALL)
     with sync_playwright() as p:
