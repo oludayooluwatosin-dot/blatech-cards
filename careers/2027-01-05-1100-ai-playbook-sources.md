@@ -8,7 +8,7 @@ AI at work, 4 pages, Blatech. Rebuild (31 Dec 2026) of the personal piece of 16 
 | AI Playbook for the UK Government, GDS, 10 Feb 2025; no newer edition | Published 10 February 2025; no replacement notice | https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government ; cross-check GDS blog https://gds.blog.gov.uk/2025/02/10/launching-the-artificial-intelligence-playbook-for-the-uk-government/ (opened 10 Dec 2026 for the personal piece) | 10 Feb 2025 | Publication page |
 | Which four are "a BA's job", and the four questions | Tosin's reading, labelled "Highlights are my reading" and "The questions are mine" | none | n/a | |
 | Council, repair requests, trays, mould slip, errors, procurement | Made up, labelled "The council, requests and errors are made up" | none | n/a | |
-| "Damp is a health risk" | General statement; the made-up example only. UK guidance on damp and mould health risks exists (DHSC and DLUHC, Understanding and addressing the health risks of damp and mould in the home, 2023) but was not opened this session, so the page makes no figure-based claim. | | | |
+| "damp is a health risk" (note on page 3) | "Damp and mould can cause disease and ill health in anyone." | https://gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2 (MHCLG, DHSC and UKHSA) | First published 7 Sep 2023, updated 1 Apr 2026 | Opening section |
 | How I see it line | Labelled opinion | none | n/a | |
 
 Caption:
